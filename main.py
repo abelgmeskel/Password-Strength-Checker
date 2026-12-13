@@ -1,5 +1,12 @@
 from getpass import getpass
 
+COMMON_PASSWORDS = {
+    "123456", "123456789", "12345678", "111111", "password", "password1",
+    "password123", "passw0rd", "qwerty", "qwerty123", "abc123", "letmein",
+    "welcome", "welcome1", "admin", "login", "iloveyou", "sunshine",
+    "monkey", "dragon", "football", "princess", "1q2w3e4r",
+}
+
 
 def check_length(password):
     return len(password) >= 8
@@ -21,9 +28,17 @@ def has_symbol(password):
     return any(not char.isalnum() for char in password)
 
 
+def is_common_password(password):
+    return password.lower() in COMMON_PASSWORDS
+
+
 def evaluate_password(password):
     score = 0
     tips = []
+
+    if is_common_password(password):
+        tips.append("This is a very common password. Choose something unique.")
+        return 0, tips
 
     if check_length(password):
         score += 1
