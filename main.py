@@ -1,3 +1,6 @@
+from getpass import getpass
+
+
 def check_length(password):
     return len(password) >= 8
 
@@ -59,10 +62,23 @@ def get_rating(score):
         return "Strong"
 
 
-test_passwords = ["abc", "password", "Password1", "MyLongerPassword123!"]
+def main():
+    print("Password Strength Checker")
+    print("Press Enter on an empty line to quit.\n")
 
-for password in test_passwords:
-    score, tips = evaluate_password(password)
-    print(password, "->", get_rating(score), "(" + str(score) + "/5)")
-    for tip in tips:
-        print("   -", tip)
+    while True:
+        password = getpass("Enter a password: ")
+
+        if password == "":
+            print("Goodbye!")
+            break
+
+        score, tips = evaluate_password(password)
+        print("Rating:", get_rating(score), "(" + str(score) + "/5)")
+        for tip in tips:
+            print("   -", tip)
+        print()
+
+
+if __name__ == "__main__":
+    main()
